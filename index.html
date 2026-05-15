@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sondagem de Solo — Sondarello Engenharia</title>
+  <meta name="description" content="Sondagem geotécnica de solo para obras residenciais, comerciais e industriais. SPT, Trado e Rotativa. Laudo com ART inclusa.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,800&display=swap" rel="stylesheet">
+  <style>
+    /* ===== TOKENS ===== */
+    :root {
+      --orange:    #F7941D;
+      --orange-dk: #D97E0E;
+      --navy:      #1A2E44;
+      --navy-lt:   #24405F;
+      --white:     #FFFFFF;
+      --off-white: #F7F5F2;
+      --gray:      #6B7280;
+      --gray-lt:   #E5E7EB;
+      --text:      #1A2E44;
+      --radius:    6px;
+      --shadow:    0 4px 24px rgba(26,46,68,.12);
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ===== HEADER ===== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--navy);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 16px rgba(0,0,0,.25);
+    }
+    .header-logo img { height: 44px; width: auto; }
+    .header-cta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #25D366;
+      color: var(--white);
+      font-weight: 700;
+      font-size: .85rem;
+      padding: 10px 20px;
+      border-radius: var(--radius);
+      transition: background .2s;
+    }
+    .btn-whatsapp:hover { background: #1EBF5A; }
+    .btn-whatsapp svg { width: 18px; height: 18px; fill: currentColor; }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      background-image: url('https://www.sondarello.com.br/imagens/main/servico/bg-sondagem.webp');
+      background-size: cover;
+      background-position: center 30%;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, rgba(26,46,68,.90) 0%, rgba(26,46,68,.60) 55%, rgba(26,46,68,.25) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+      padding: 80px 48px;
+      opacity: 0;
+      transform: translateY(28px);
+      animation: heroIn .7s .1s ease forwards;
+    }
+    @keyframes heroIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      background: var(--orange);
+      color: var(--white);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 3px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--orange); }
+    .hero p {
+      font-size: 1rem;
+      color: rgba(255,255,255,.85);
+      max-width: 480px;
+      margin-bottom: 32px;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--orange);
+      color: var(--white);
+      font-weight: 800;
+      font-size: .95rem;
+      padding: 14px 32px;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+    }
+    .btn-primary:hover { background: var(--orange-dk); transform: translateY(-1px); }
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: var(--white);
+      font-weight: 700;
+      font-size: .95rem;
+      padding: 13px 28px;
+      border-radius: var(--radius);
+      border: 2px solid rgba(255,255,255,.5);
+      transition: border-color .2s, background .2s;
+    }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,.1); }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    /* ===== SERVICES ===== */
+    .services {
+      padding: 80px 24px;
+      background: var(--white);
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 900;
+      color: var(--navy);
+    }
+    .section-header h2 span { color: var(--orange); }
+    .section-header p {
+      color: var(--gray);
+      margin-top: 10px;
+      font-size: .95rem;
+    }
+    .section-divider {
+      width: 52px;
+      height: 4px;
+      background: var(--orange);
+      margin: 12px auto 0;
+      border-radius: 2px;
+    }
+
+    .services-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+    }
+    .service-item {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .service-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .service-item.reverse { direction: rtl; }
+    .service-item.reverse > * { direction: ltr; }
+
+    .service-img {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      aspect-ratio: 4/3;
+    }
+    .service-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .4s ease;
+    }
+    .service-img:hover img { transform: scale(1.03); }
+
+    .service-body {}
+    .service-tag {
+      display: inline-block;
+      background: rgba(247,148,29,.12);
+      color: var(--orange-dk);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 3px;
+      margin-bottom: 12px;
+    }
+    .service-body h3 {
+      font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+    .service-body p {
+      color: #4B5563;
+      font-size: .92rem;
+      margin-bottom: 12px;
+    }
+    .service-body ul {
+      margin-top: 8px;
+      padding-left: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .service-body ul li {
+      font-size: .88rem;
+      color: #4B5563;
+      padding-left: 20px;
+      position: relative;
+    }
+    .service-body ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 8px;
+      height: 8px;
+      background: var(--orange);
+      border-radius: 50%;
+    }
+    .service-norm {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--gray);
+      border: 1px solid var(--gray-lt);
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    /* ===== DIFERENCIAIS ===== */
+    .diferenciais {
+      background: var(--navy);
+      padding: 72px 24px;
+    }
+    .diferenciais .section-header h2 { color: var(--white); }
+    .diferenciais .section-header p { color: rgba(255,255,255,.6); }
+    .diferenciais-grid {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .diferencial-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 10px;
+      padding: 32px 28px;
+      text-align: center;
+      transition: background .2s;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .5s ease, transform .5s ease, background .2s;
+    }
+    .diferencial-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .diferencial-card:hover { background: rgba(255,255,255,.1); }
+    .diferencial-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--orange);
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .diferencial-icon svg {
+      width: 26px;
+      height: 26px;
+      fill: none;
+      stroke: var(--white);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .diferencial-card h4 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .diferencial-card p {
+      font-size: .85rem;
+      color: rgba(255,255,255,.65);
+      line-height: 1.6;
+    }
+
+    /* ===== FORMULÁRIO ===== */
+    .contato {
+      padding: 80px 24px;
+      background: var(--off-white);
+    }
+    .form-wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      overflow: hidden;
+    }
+    .form-left {
+      background: var(--navy);
+      padding: 48px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .form-left-logo { width: 160px; margin-bottom: 32px; filter: brightness(0) invert(1); }
+    .form-left h3 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    .form-left h3 span { color: var(--orange); }
+    .form-left-sub {
+      font-size: .88rem;
+      color: rgba(255,255,255,.65);
+      margin-bottom: 36px;
+    }
+    .contact-items { display: flex; flex-direction: column; gap: 20px; }
+    .contact-item { display: flex; gap: 14px; align-items: flex-start; }
+    .contact-icon {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      background: rgba(247,148,29,.2);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .contact-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: var(--orange);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .contact-label {
+      font-size: .75rem;
+      font-weight: 700;
+      color: rgba(255,255,255,.5);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 3px;
+    }
+    .contact-value {
+      font-size: .88rem;
+      color: rgba(255,255,255,.85);
+      line-height: 1.4;
+    }
+    .contact-value a { color: inherit; }
+    .contact-value a:hover { color: var(--orange); }
+
+    .form-right { padding: 48px 42px; }
+    .form-section-label {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 24px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 20px;
+    }
+    .form-grid .full { grid-column: 1 / -1; }
+    .field-wrap { display: flex; flex-direction: column; gap: 6px; }
+    .field-wrap label {
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: .03em;
+    }
+    .field-wrap input,
+    .field-wrap select,
+    .field-wrap textarea {
+      font-family: inherit;
+      font-size: .88rem;
+      color: var(--text);
+      background: var(--white);
+      border: 1.5px solid var(--gray-lt);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      transition: border-color .2s, box-shadow .2s;
+      width: 100%;
+      appearance: none;
+    }
+    .field-wrap input:focus,
+    .field-wrap select:focus,
+    .field-wrap textarea:focus {
+      outline: none;
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(247,148,29,.15);
+    }
+    .field-wrap select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7280' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+    }
+    .field-wrap textarea { resize: vertical; min-height: 100px; }
+    .form-privacy {
+      font-size: .75rem;
+      color: var(--gray);
+      text-align: center;
+      margin-top: 12px;
+    }
+    .form-privacy svg {
+      width: 12px;
+      height: 12px;
+      vertical-align: middle;
+      margin-right: 4px;
+      fill: none;
+      stroke: var(--gray);
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+    .btn-submit {
+      grid-column: 1 / -1;
+      width: 100%;
+      background: var(--orange);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      padding: 14px;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+      margin-top: 4px;
+    }
+    .btn-submit:hover { background: var(--orange-dk); transform: translateY(-1px); }
+    .btn-submit:active { transform: translateY(0); }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #0F1C2B;
+      padding: 40px 24px;
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-logo img { height: 36px; filter: brightness(0) invert(1); opacity: .8; }
+    .footer-copy {
+      font-size: .78rem;
+      color: rgba(255,255,255,.35);
+    }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a {
+      font-size: .78rem;
+      color: rgba(255,255,255,.45);
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--orange); }
+
+    /* ===== WHATSAPP FLOAT ===== */
+    .wa-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 54px;
+      height: 54px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,.4);
+      z-index: 200;
+      transition: transform .2s;
+    }
+    .wa-float:hover { transform: scale(1.1); }
+    .wa-float svg { width: 28px; height: 28px; fill: var(--white); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .service-item { grid-template-columns: 1fr; }
+      .service-item.reverse { direction: ltr; }
+      .diferenciais-grid { grid-template-columns: 1fr; }
+      .form-wrap { grid-template-columns: 1fr; }
+      .form-left { padding: 36px 28px; }
+    }
+    @media (max-width: 640px) {
+      .hero-content { padding: 60px 24px; }
+      .form-right { padding: 32px 24px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-grid .full { grid-column: 1; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a href="#" class="header-logo" aria-label="Sondarello Engenharia">
+      <img src="https://www.sondarello.com.br/imagens/logo.png" alt="Sondarello Engenharia">
+    </a>
+    <div class="header-cta">
+      <a href="https://wa.me/5511978433878?text=Olá!%20Vim%20do%20site%20e%20preciso%20de%20mais%20informações." class="btn-whatsapp" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        (11) 97843-3878
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <span class="hero-eyebrow">Engenharia Geotécnica</span>
+      <h1>Sondagem de Solo<br><span>segura e precisa</span><br>para sua obra</h1>
+      <p>Investigamos o subsolo antes da sua fundação ser executada — laudo técnico com ART inclusa, prazo garantido por escrito.</p>
+      <div class="hero-btns">
+        <a href="#formulario" class="btn-primary">Solicitar orçamento</a>
+        <a href="#servicos" class="btn-outline">Conheça os serviços</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section class="services" id="servicos">
+    <div class="section-header">
+      <h2>Tipos de <span>Sondagens</span> Realizadas</h2>
+      <div class="section-divider"></div>
+      <p>Cada terreno tem uma necessidade. Trabalhamos com os três métodos principais da norma ABNT.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <!-- Trado -->
+      <article class="service-item">
+        <div class="service-img">
+          <img src="https://www.sondarello.com.br/imagens/main/servico/sondagem/sondagem-a-trado.webp" alt="Sondagem a Trado sendo executada em campo">
+        </div>
+        <div class="service-body">
+          <span class="service-tag">Identificação de Solo</span>
+          <h3>Sondagem a Trado</h3>
+          <p>Método de investigação geotécnica com trado tipo cavadeira (Ø 10 cm) que perfura o solo até a profundidade necessária. Identifica as camadas presentes — silte, areia ou argila — e a profundidade do nível d'água.</p>
+          <p>Indicado para obras de baixa complexidade e como reconhecimento inicial do terreno.</p>
+          <span class="service-norm">NBR 9603/2016</span>
+        </div>
+      </article>
+
+      <!-- SPT -->
+      <article class="service-item reverse">
+        <div class="service-img">
+          <img src="https://www.sondarello.com.br/imagens/main/servico/sondagem/sondagem-spt.webp" alt="Equipamento de Sondagem SPT em operação">
+        </div>
+        <div class="service-body">
+          <span class="service-tag">Ensaio de Resistência</span>
+          <h3>Sondagem a Percussão (SPT)</h3>
+          <p>O ensaio mais utilizado no Brasil para projetos de fundação. Um amostrador padrão (Ø 50,8 mm) é cravado no solo com martelo de 65 kg em queda livre de 75 cm, gerando o índice de resistência NSPT por metro de profundidade.</p>
+          <p>Fornece: resistência do solo, classificação das camadas, nível d'água, profundidade de solo mole e presença de aterro ou pedregulhos.</p>
+          <p><strong>Deve ser o primeiro ensaio realizado antes de qualquer obra ou projeto de fundação.</strong></p>
+        </div>
+      </article>
+
+      <!-- Rotativa -->
+      <article class="service-item">
+        <div class="service-img">
+          <img src="https://www.sondarello.com.br/imagens/main/servico/sondagem/sondagem-rotativa.webp" alt="Equipamento de sondagem rotativa em rocha">
+        </div>
+        <div class="service-body">
+          <span class="service-tag">Tecnologia e Precisão</span>
+          <h3>Sondagem Rotativa</h3>
+          <p>Método avançado que permite perfurar solos de alta resistência e rochas, recuperando testemunhos contínuos do subsolo. Indicado para obras de grande porte, mineração e estudos ambientais.</p>
+          <ul>
+            <li>Perfuração em solos de alta resistência e rocha</li>
+            <li>Coleta de amostras representativas do subsolo</li>
+            <li>Dados de estabilidade, resistência e compressibilidade</li>
+            <li>Processo ágil com alta eficiência operacional</li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- DIFERENCIAIS -->
+  <section class="diferenciais">
+    <div class="section-header">
+      <h2>Por que escolher a <span>Sondarello</span>?</h2>
+      <div class="section-divider"></div>
+      <p>Mais de 6 anos de experiência em sondagem, estaca e projetos geotécnicos.</p>
+    </div>
+    <div class="diferenciais-grid">
+
+      <div class="diferencial-card">
+        <div class="diferencial-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h4>Laudo com ART Inclusa</h4>
+        <p>Todo laudo entregue acompanha a Anotação de Responsabilidade Técnica — documento obrigatório para protocolos em prefeituras e aprovação de projetos.</p>
+      </div>
+
+      <div class="diferencial-card">
+        <div class="diferencial-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h4>Prazo Garantido por Escrito</h4>
+        <p>Comprometimento formal com a data de entrega do laudo — você já sai com tudo em mãos para a prefeitura ou para o projeto de fundação.</p>
+      </div>
+
+      <div class="diferencial-card">
+        <div class="diferencial-icon">
+          <svg viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        </div>
+        <h4>Cobertura SP e Campinas</h4>
+        <p>Matriz em São Paulo e filial em Campinas — atendemos toda a região metropolitana e interior com equipes especializadas e equipamentos próprios.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FORMULÁRIO -->
+  <section class="contato" id="formulario">
+    <div class="section-header" style="margin-bottom:40px;">
+      <h2>Solicite seu <span>Orçamento</span></h2>
+      <div class="section-divider"></div>
+      <p>Preencha o formulário e nossa equipe retorna em até 1 dia útil.</p>
+    </div>
+
+    <div class="form-wrap">
+
+      <!-- Painel esquerdo -->
+      <div class="form-left">
+        <div>
+          <img
+            src="https://www.sondarello.com.br/imagens/logo-footer.png"
+            alt="Sondarello Engenharia"
+            class="form-left-logo">
+          <h3>Entre em<br><span>Contato</span></h3>
+          <p class="form-left-sub">Nossa equipe especializada está pronta para entender sua necessidade e enviar o melhor orçamento.</p>
+        </div>
+
+        <div class="contact-items">
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <p class="contact-label">Matriz — São Paulo</p>
+              <p class="contact-value">Nossa Sra. da Saúde, 186, Conj 10<br>Jardim Previdência — SP, CEP 04159-000</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <p class="contact-label">Filial — Campinas</p>
+              <p class="contact-value">Comendador Torlogo Dauntre, 74, Sala 1207<br>Cambuí — Campinas/SP, CEP 13025-270</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .99h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <p class="contact-label">WhatsApp SP</p>
+              <p class="contact-value"><a href="https://wa.me/5511978433878">(11) 97843-3878</a></p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <p class="contact-label">E-mail</p>
+              <p class="contact-value"><a href="mailto:sondarello@sondarello.com.br">sondarello@sondarello.com.br</a></p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <p class="contact-label">Atendimento</p>
+              <p class="contact-value">Segunda a Sexta<br>08h00 às 17h00</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Painel direito: formulário -->
+      <div class="form-right">
+        <p class="form-section-label">Formulário de contato</p>
+
+        <form class="form-grid" id="form-contato" novalidate>
+
+          <div class="field-wrap">
+            <label for="nome-contato">Nome do Responsável *</label>
+            <input type="text" id="nome-contato" name="Nome" placeholder="Seu nome completo" required>
+          </div>
+
+          <div class="field-wrap">
+            <label for="tel-contato">Telefone *</label>
+            <input type="tel" id="tel-contato" name="Telefone" placeholder="(11) 9 9999-9999" required>
+          </div>
+
+          <div class="field-wrap full">
+            <label for="email-contato">E-mail *</label>
+            <input type="email" id="email-contato" name="E-mail" placeholder="seu@email.com.br" required>
+          </div>
+
+          <div class="field-wrap">
+            <label for="nome-empresa">Nome da Empresa</label>
+            <input type="text" id="nome-empresa" name="Nome da Empresa" placeholder="Nome da sua empresa">
+          </div>
+
+          <div class="field-wrap">
+            <label for="local-obra">Local da Obra</label>
+            <input type="text" id="local-obra" name="Local da Obra" placeholder="Cidade / Estado da obra">
+          </div>
+
+          <div class="field-wrap full">
+            <label for="tipo-projeto">Tipo de Projeto</label>
+            <select id="tipo-projeto" name="Tipo de Projeto">
+              <option value="" disabled selected>Selecione o tipo de projeto</option>
+              <option value="Empresa de Grande Porte / Infraestrutura">Grande Porte / Infraestrutura — Indústrias, Metrô, Grandes Incorporadoras</option>
+              <option value="Pequena Construtora ou Empresa de Engenharia">Pequena Construtora ou Empresa de Engenharia</option>
+              <option value="Engenheiro Autônomo">Engenheiro Autônomo</option>
+              <option value="Pessoa Física (Proprietário de Obra Residencial)">Pessoa Física — Proprietário de Obra Residencial</option>
+              <option value="Outros (Construtores Informais / Documentação apenas)">Outros — Construtores Informais / Documentação</option>
+            </select>
+          </div>
+
+          <div class="field-wrap">
+            <label for="pontos-perfuracao">Pontos de Perfuração</label>
+            <input type="text" id="pontos-perfuracao" name="Pontos de Perfuração" placeholder="Quantidade de pontos">
+          </div>
+
+          <div class="field-wrap">
+            <label for="servico">Serviço</label>
+            <input type="text" id="servico" name="Serviço" placeholder="SPT, Trado, Rotativa...">
+          </div>
+
+          <div class="field-wrap full">
+            <label for="msg">Observação *</label>
+            <textarea id="msg" name="Mensagem" rows="4" placeholder="Descreva brevemente sua necessidade" required></textarea>
+          </div>
+
+          <!-- Campos UTM ocultos -->
+          <input type="hidden" name="tipo" value="formulario-lp-sondagem">
+          <input type="hidden" name="Local do Form" value="LP Sondagem">
+          <input type="hidden" name="utm_source" id="utm_source" value="">
+          <input type="hidden" name="utm_medium" id="utm_medium" value="">
+          <input type="hidden" name="utm_campaign" id="utm_campaign" value="">
+          <input type="hidden" name="utm_term" id="utm_term" value="">
+          <input type="hidden" name="utm_content" id="utm_content" value="">
+          <input type="hidden" name="gclid" id="gclid" value="">
+
+          <button type="submit" class="btn-submit">Enviar mensagem</button>
+
+          <p class="form-privacy full" style="text-align:center; grid-column:1/-1;">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Seus dados estão protegidos e não serão compartilhados.
+          </p>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <img src="https://www.sondarello.com.br/imagens/logo-footer.png" alt="Sondarello Engenharia">
+      </div>
+      <p class="footer-copy">© 2025 Sondarello Engenharia. CNPJ 27.480.757/0001-86</p>
+      <nav class="footer-links" aria-label="Links do rodapé">
+        <a href="https://www.sondarello.com.br" target="_blank" rel="noopener">Site oficial</a>
+        <a href="https://wa.me/5511978433878" target="_blank" rel="noopener">WhatsApp SP</a>
+        <a href="https://wa.me/5519990176980" target="_blank" rel="noopener">WhatsApp Campinas</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- BOTÃO FLUTUANTE WHATSAPP -->
+  <a
+    class="wa-float"
+    href="https://wa.me/5511978433878?text=Olá!%20Vim%20do%20site%20e%20preciso%20de%20mais%20informações."
+    target="_blank"
+    rel="noopener"
+    aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </a>
+
+  <script>
+    // Scroll-reveal
+    const reveals = document.querySelectorAll('.service-item, .diferencial-card');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 120);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach(el => io.observe(el));
+
+    // UTM passthrough
+    (function() {
+      const p = new URLSearchParams(location.search);
+      ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid'].forEach(k => {
+        const v = p.get(k);
+        if (v) { const el = document.getElementById(k); if (el) el.value = v; }
+      });
+    })();
+
+    // Telefone mask (básico)
+    document.getElementById('tel-contato').addEventListener('input', function() {
+      let v = this.value.replace(/\D/g,'');
+      if (v.length <= 10) {
+        v = v.replace(/^(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3');
+      } else {
+        v = v.replace(/^(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3');
+      }
+      this.value = v.trim().replace(/-$/,'');
+    });
+  </script>
+
+</body>
+</html>
